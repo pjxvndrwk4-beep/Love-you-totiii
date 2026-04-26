@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لـ توتا ❤️</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: white;
+    padding: 30px;
+}
+
+.box {
+    background: rgba(0,0,0,0.5);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+input, button {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+}
+
+button {
+    cursor: pointer;
+    background: white;
+    font-weight: bold;
+}
+
+/* العداد */
+.counter-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.time {
+    background: white;
+    color: #ff4d6d;
+    padding: 10px;
+    border-radius: 10px;
+    min-width: 70px;
+    font-weight: bold;
+}
+
+/* قلوب */
+.heart {
+    position: fixed;
+    color: #ff4d6d;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box show" id="login">
+    <h2>ادخلي الباسورد 🙈❤️</h2>
+    <input type="password" id="pass">
+    <br><br>
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<div class="hidden" id="content">
+
+<div class="box">
+<h2>⏳ بقالنا مع بعض ❤️</h2>
+
+<div class="counter-box">
+<div class="time" id="days"></div>
+<div class="time" id="hours"></div>
+<div class="time" id="minutes"></div>
+</div>
+
+</div>
+
+<div class="box"><p>
+💌 يوووووسف الحقنييي<br><br>
+كانت اول كلمة اتقالت منك ❤️ كنتي جاية بمصيبة وقلبك كان حاسس ان نا ال هلحقك منها 💔 عمري ما هنسى ابدا الكلمة دي
+</p></div>
+
+<div class="box"><p>
+✨ عمري ما هنسى ان اول مرة اشوفك فعلا كانت ونتي بتجيبي الفون ❤️ كنتي رايحة الكنيسة ولابسة التوب الاحمر 🌹 دخلتي ونا مركزتش ف حاجة غير ف ضوافرك وشعرك
+</p></div>
+
+<div class="box"><p>
+😍 تاني مرة شوفتك فيها وكنت متوتر بصراحة... الجراب كان السبب اني اشوفك ❤️
+</p></div>
+
+<div class="box"><p>
+💔 مش هنسى كل خناقة... بس كانت بتخلص بكل حب وتفاهم ❤️
+</p></div>
+
+<div class="box"><p>
+🥺 مش هنسى يوم الكنيسة... واحساس اني ماسك الشنطة بتاعتك ❤️
+</p></div>
+
+<div class="box"><p>
+✨ حاجات كتير اوووي مش هنساها معاكي ❤️
+</p></div>
+
+<div class="box"><p>
+💖 انتي اكتر واحدة حبيتها... ومفيش حد زيك في طيبتك وحنيتك ❤️
+</p></div>
+
+<div class="box"><p>
+🙏 انا اسف يا نيرفانا... سامحيني واديني فرصة ❤️  
+انا بحبك اكتر من نفسي ❤️
+</p></div>
+
+</div>
+
+<script>
+function checkPass() {
+    var password = document.getElementById("pass").value;
+    if(password === "tota") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").classList.remove("hidden");
+        showBoxes();
+        hearts();
+    } else {
+        alert("غلط 😏");
+    }
+}
+
+// ظهور تدريجي
+function showBoxes() {
+    let boxes = document.querySelectorAll(".box");
+    boxes.forEach((box, i) => {
+        setTimeout(() => {
+            box.classList.add("show");
+        }, i * 700);
+    });
+}
+
+// عداد
+var startDate = new Date("2024-08-17");
+
+function updateCounter() {
+    var now = new Date();
+    var diff = now - startDate;
+
+    document.getElementById("days").innerHTML = Math.floor(diff / (1000*60*60*24)) + "<br>يوم";
+    document.getElementById("hours").innerHTML = Math.floor((diff / (1000*60*60)) % 24) + "<br>ساعة";
+    document.getElementById("minutes").innerHTML = Math.floor((diff / (1000*60)) % 60) + "<br>دقيقة";
+}
+
+setInterval(updateCounter, 1000);
+
+// قلوب
+function hearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
